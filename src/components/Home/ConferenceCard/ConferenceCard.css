@@ -11,7 +11,14 @@
 .card-body { display: flex; flex: 1; flex-direction: column; padding: 1.1rem 1.2rem 1.25rem; }
 .card-body h2 { margin: 0 0 0.55rem; font-size: 1.2rem; }
 .card-body time { color: #07566d; font-size: 0.9rem; font-weight: 700; }
-.card-body p { margin: 0.75rem 0 0; color: #5c6e7b; }
+.card-body p { margin: 0.75rem 0 1.1rem; color: #5c6e7b; }
+.card-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  margin-top: auto; padding-top: 0.9rem; color: #07566d;
+  border-top: 1px solid #e7edf1; font-weight: 700;
+}
+.card-link span { font-size: 1.25rem; transition: transform 180ms ease; }
+.card:hover .card-link span { transform: translateX(4px); }
 @media (max-width: 600px) {
   .card-body { padding: 1rem; }
   .card:hover { transform: none; }
