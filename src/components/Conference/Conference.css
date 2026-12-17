@@ -1,5 +1,20 @@
-.conference header { padding: 1.5rem; border-radius: 8px; color: white; text-shadow: 0 1px 2px rgb(0 0 0 / 60%); border-bottom: 8px solid; }
-.conference > img { width: 100%; max-height: 380px; object-fit: cover; margin-top: 1rem; }
-.conference h2 { border-bottom: 3px solid; }
-.content { white-space: pre-line; }
-.avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 0.5rem; }
+.conference { min-width: 0; }
+.conference header {
+  padding: clamp(1.25rem, 4vw, 2.25rem); color: white; text-shadow: 0 1px 3px rgb(0 0 0 / 55%);
+  border-bottom: 7px solid; border-radius: 16px; overflow-wrap: anywhere;
+  box-shadow: 0 10px 24px rgb(22 48 65 / 10%);
+}
+.conference header h1 { margin: 0 0 0.6rem; color: white; font-size: clamp(1.65rem, 4vw, 2.6rem); }
+.conference header p { margin: 0; font-weight: 600; }
+.conference > img { width: 100%; max-height: 440px; margin-top: 1.25rem; object-fit: cover; border-radius: 14px; }
+.conference > .content { margin: 1.5rem 0; color: #405563; line-height: 1.85; white-space: pre-line; overflow-wrap: anywhere; }
+.conference section { margin-top: 1.5rem; padding: clamp(1rem, 2.5vw, 1.4rem); background: white; border: 1px solid #e0e8ed; border-radius: 14px; }
+.conference section h2 { margin: 0 0 1rem; padding-bottom: 0.55rem; border-bottom: 3px solid; font-size: 1.25rem; }
+.conference section ul { margin: 0; padding-left: 1.25rem; }
+.conference section li { margin: 0.55rem 0; overflow-wrap: anywhere; }
+.conference address { color: #405563; font-style: normal; }
+.avatar { display: inline-block; width: 40px; height: 40px; margin-right: 0.6rem; border-radius: 50%; object-fit: cover; vertical-align: middle; }
+@media (max-width: 600px) {
+  .conference > img { max-height: 260px; }
+  .conference section { margin-top: 1rem; }
+}
