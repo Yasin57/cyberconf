@@ -1,4 +1,4 @@
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import Loader from '../shared/Loader/Loader'
 import Message from '../shared/Message/Message'
 import NotFound from '../NotFound/NotFound'
@@ -24,6 +24,10 @@ export default function ConferencePage() {
   return (
     <article className="conference">
       <title>{title}</title>
+      <Link to="/" className="back-link">
+        <span aria-hidden="true">←</span>
+        Retour à l'accueil
+      </Link>
       <header style={headerStyle}>
         <h1>{title}</h1>
         <p>{formatDate(date)}{duration && ` (durée : ${duration} h)`}</p>

@@ -1,4 +1,13 @@
 .conference { min-width: 0; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  margin: 0 0 1.1rem; padding: 0.55rem 0.85rem;
+  color: #07566d; background: white; border: 1px solid #dce5eb;
+  border-radius: 9px; font-weight: 650; text-decoration: none;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+.back-link span { font-size: 1.2rem; line-height: 1; }
+.back-link:hover { background: #edf5f8; border-color: #b8cbd5; transform: translateX(-2px); }
 .conference header {
   padding: clamp(1.25rem, 4vw, 2.25rem); color: white; text-shadow: 0 1px 3px rgb(0 0 0 / 55%);
   border-bottom: 7px solid; border-radius: 16px; overflow-wrap: anywhere;
