@@ -11,6 +11,10 @@ export default function ConferenceCard({ conference }) {
         <h2>{title}</h2>
         <time dateTime={date}>{formatDate(date)}</time>
         <p>{description}</p>
+        <span className="card-link">
+          Voir la fiche
+          <span aria-hidden="true">→</span>
+        </span>
       </div>
     </Link>
   )
