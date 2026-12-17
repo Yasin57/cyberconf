@@ -8,7 +8,7 @@
 .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(22 48 65 / 12%); }
 .card:focus-visible { outline-offset: 4px; }
 .card img { width: 100%; height: clamp(160px, 18vw, 205px); object-fit: cover; background: #e8eef2; }
-.card img.image-ia { object-fit: contain; }
+.card img.image-ia { height: auto; object-fit: contain; }
 .card-body { display: flex; flex: 1; flex-direction: column; padding: 1.1rem 1.2rem 1.25rem; }
 .card-body h2 { margin: 0 0 0.55rem; font-size: 1.2rem; }
 .card-body time { color: #07566d; font-size: 0.9rem; font-weight: 700; }
