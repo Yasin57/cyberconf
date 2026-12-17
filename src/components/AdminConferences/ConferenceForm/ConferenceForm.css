@@ -1,37 +1,12 @@
-input[type='color'] { width: 5rem; height: 2.5rem; padding: 2px; }
-fieldset { display: flex; flex-direction: column; gap: 0.75rem; border: 1px solid #cfd9e0; border-radius: 6px; }
-
-.panel .row {
-  flex-wrap: wrap;
-}
-
-.panel .row > .field {
-  flex: 1 1 12rem;
-  min-width: 0;
-}
-
-.stakeholder-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid #e3e9ed;
-}
-
+input[type='color'] { width: 5rem; height: 2.8rem; padding: 3px; cursor: pointer; }
+fieldset { display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; padding: 1rem; border: 1px solid #dce5eb; border-radius: 12px; }
+fieldset legend { padding: 0 0.4rem; color: #29495a; font-weight: 700; }
+.panel .row { flex-wrap: wrap; gap: 1rem; }
+.panel .row > .field { flex: 1 1 12rem; min-width: 0; }
+.stakeholder-fields { display: flex; flex-direction: column; gap: 0.85rem; padding: 1rem 0; border-bottom: 1px solid #e3e9ed; }
 @media (max-width: 600px) {
-  .panel {
-    padding: 1rem;
-  }
-
-  .panel .row {
-    align-items: stretch;
-  }
-
-  .panel .row > button {
-    flex: 1 1 100%;
-  }
-
-  fieldset {
-    padding: 0.75rem;
-  }
+  .panel { padding: 1rem; }
+  .panel .row { align-items: stretch; }
+  .panel .row > button { flex: 1 1 100%; }
+  fieldset { padding: 0.8rem; }
 }
