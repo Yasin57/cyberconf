@@ -9,13 +9,12 @@ export const useAuth = () => useContext(AuthContext)
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem('token'))
   const [login, setLogin] = useState(() => localStorage.getItem('login'))
-  const [isAdmin, setIsAdmin] = useState(null) // null = pas encore vérifié
+  const [isAdmin, setIsAdmin] = useState(null) 
   const [adminError, setAdminError] = useState(null)
   const [expired, setExpired] = useState(false)
   const navigate = useNavigate()
 
   function clearSession() {
-    // removeItem : supprime une valeur du localStorage
     localStorage.removeItem('token')
     localStorage.removeItem('login')
     setToken(null)
@@ -37,7 +36,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     if (!token) return
-    let cancelled = false // ignore la réponse si le token a changé entre-temps
+    let cancelled = false 
     checkAdmin()
       .then((data) => !cancelled && setIsAdmin(data.isAdmin))
       .catch((error) => !cancelled && setAdminError(error))

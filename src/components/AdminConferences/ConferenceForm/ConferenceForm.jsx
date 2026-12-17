@@ -5,7 +5,6 @@ import SpeakerFields from '../SpeakerFields/SpeakerFields'
 import { toInputDate } from '../../../utils/date'
 import './ConferenceForm.css'
 
-// Sert à la création (conference = null) et à la modification
 export default function ConferenceForm({ conference, onSubmit, onCancel }) {
   const [values, setValues] = useState({
     title: conference?.title ?? '',
@@ -26,7 +25,6 @@ export default function ConferenceForm({ conference, onSubmit, onCancel }) {
 
   function handleChange(event) {
     const { name, value } = event.target
-    // les noms "design.mainColor" correspondent aux champs d'erreur de l'API
     setValues({ ...values, [name.replace('design.', '')]: value })
   }
 

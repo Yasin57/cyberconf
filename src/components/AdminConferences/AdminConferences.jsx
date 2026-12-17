@@ -9,11 +9,11 @@ import './AdminConferences.css'
 
 export default function AdminConferencesPage() {
   const { data: conferences, loading, error, reload } = useFetch(getConferences)
-  const [editor, setEditor] = useState(null) // null = formulaire fermé
+  const [editor, setEditor] = useState(null) 
   const [success, setSuccess] = useState('')
   const [actionError, setActionError] = useState('')
   const [busy, setBusy] = useState(false)
-  const [confirmId, setConfirmId] = useState(null) // suppression à confirmer
+  const [confirmId, setConfirmId] = useState(null) 
 
   function openEditor(conference) {
     setSuccess('')
@@ -33,7 +33,6 @@ export default function AdminConferencesPage() {
     }
   }
 
-  // Les erreurs sont attrapées par ConferenceForm
   async function handleSave(body) {
     const { conference } = editor
     if (conference) await updateConference(conference.id, body)
