@@ -1,3 +1,4 @@
+
 services:
   front:
     build: .
@@ -5,6 +6,7 @@ services:
       - "8080:80"
     depends_on:
       - web
+
   web:
     image: eltwingo/mns:latest
     platform: linux/amd64
@@ -20,6 +22,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
   db:
     image: mongo:8
     volumes:
@@ -29,6 +32,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
   mongo-express:
     image: mongo-express
     environment:
@@ -39,5 +43,8 @@ services:
         condition: service_healthy
     ports:
       - "9555:8081"
+
 volumes:
   mongo-data:
+    external: true
+    name: cyberconf_mongo-data
