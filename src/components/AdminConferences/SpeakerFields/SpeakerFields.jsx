@@ -2,7 +2,6 @@ export default function SpeakerFields({ speakers, onChange, errors }) {
   const speakerErrors = errors.filter((detail) => detail.field.startsWith('speakers'))
 
   function addSpeaker() {
-    // crypto.randomUUID : génère un identifiant unique, utilisé comme key
     onChange([...speakers, { key: crypto.randomUUID(), firstname: '', lastname: '' }])
   }
 

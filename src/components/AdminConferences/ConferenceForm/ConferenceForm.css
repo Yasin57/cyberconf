@@ -1,0 +1,2 @@
+input[type='color'] { width: 5rem; height: 2.5rem; padding: 2px; }
+fieldset { display: flex; flex-direction: column; gap: 0.75rem; border: 1px solid #cfd9e0; border-radius: 6px; }

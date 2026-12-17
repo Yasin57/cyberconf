@@ -19,10 +19,10 @@ Compte administrateur : `admin` / `admin`.
 
 ## Organisation
 
-- `src/services` : appels à l'API (URL définie dans `api.js`)
+- `src/components` : un dossier par composant avec son CSS, `shared/` pour les composants partagés
 - `src/context` : session (token, droits admin)
 - `src/hooks` : chargement des données
-- `src/components` : composants réutilisables
-- `src/pages` : une page par écran
+- `src/services` : appels à l'API (URL définie dans `api.js`)
+- `src/utils` : dates
 
 nginx sert l'application et transmet `/api` à l'API, ce qui évite les problèmes de CORS.

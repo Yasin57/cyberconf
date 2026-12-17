@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
-import { formatDate } from '../utils/date'
+import { Link } from 'react-router'
+import { formatDate } from '../../../utils/date'
+import './ConferenceCard.css'
 
 export default function ConferenceCard({ conference }) {
   const { id, title, date, description, img, design } = conference

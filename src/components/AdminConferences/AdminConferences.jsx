@@ -1,17 +1,19 @@
 import { useState } from 'react'
-import ConferenceForm from '../components/ConferenceForm'
-import Loader from '../components/Loader'
-import Message from '../components/Message'
-import { useFetch } from '../hooks/useFetch'
-import * as service from '../services/conferenceService'
-import { formatDate } from '../utils/date'
+import ConferenceForm from './ConferenceForm/ConferenceForm'
+import Loader from '../shared/Loader/Loader'
+import Message from '../shared/Message/Message'
+import { useFetch } from '../../hooks/useFetch'
+import { deleteConference, createConference, getConference, getConferences, updateConference } from '../../services/conferenceService'
+import { formatDate } from '../../utils/date'
+import './AdminConferences.css'
 
 export default function AdminConferencesPage() {
-  const { data: conferences, loading, error, reload } = useFetch(service.getConferences)
+  const { data: conferences, loading, error, reload } = useFetch(getConferences)
   const [editor, setEditor] = useState(null) // null = formulaire fermé
   const [success, setSuccess] = useState('')
   const [actionError, setActionError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [confirmId, setConfirmId] = useState(null) // suppression à confirmer
 
   function openEditor(conference) {
     setSuccess('')
@@ -22,7 +24,7 @@ export default function AdminConferencesPage() {
   async function handleEdit(id) {
     setBusy(true)
     try {
-      openEditor(await service.getConference(id))
+      openEditor(await getConference(id))
     } catch (err) {
       setActionError(err.message)
       reload()
@@ -34,20 +36,20 @@ export default function AdminConferencesPage() {
   // Les erreurs sont attrapées par ConferenceForm
   async function handleSave(body) {
     const { conference } = editor
-    if (conference) await service.updateConference(conference.id, body)
-    else await service.createConference(body)
+    if (conference) await updateConference(conference.id, body)
+    else await createConference(body)
     setEditor(null)
     setSuccess(conference ? 'Conférence modifiée.' : 'Conférence créée.')
     reload()
   }
 
-  async function handleDelete({ id, title }) {
-    if (!window.confirm(`Supprimer « ${title} » ?`)) return
+  async function handleDelete(id) {
+    setConfirmId(null)
     setBusy(true)
     setSuccess('')
     setActionError('')
     try {
-      await service.deleteConference(id)
+      await deleteConference(id)
       setSuccess('Conférence supprimée.')
     } catch (err) {
       setActionError(err.message)
@@ -62,6 +64,7 @@ export default function AdminConferencesPage() {
 
   return (
     <>
+      <title>Admin conférences · CyberConf</title>
       <h1>Gestion des conférences</h1>
       <Message type="success">{success}</Message>
       <Message type="error">{actionError}</Message>
@@ -78,8 +81,17 @@ export default function AdminConferencesPage() {
             <div className="row">
               <button className="secondary" disabled={busy || Boolean(editor)}
                 onClick={() => handleEdit(conference.id)}>Modifier</button>
-              <button className="danger" disabled={busy || Boolean(editor)}
-                onClick={() => handleDelete(conference)}>Supprimer</button>
+              {confirmId === conference.id ? (
+                <>
+                  <button className="danger" onClick={() => handleDelete(conference.id)}>
+                    Confirmer la suppression
+                  </button>
+                  <button className="secondary" onClick={() => setConfirmId(null)}>Annuler</button>
+                </>
+              ) : (
+                <button className="danger" disabled={busy || Boolean(editor)}
+                  onClick={() => setConfirmId(conference.id)}>Supprimer</button>
+              )}
             </div>
           </li>
         ))}

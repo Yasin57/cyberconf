@@ -1,31 +1,30 @@
-import { useCallback } from 'react'
-// useParams : lit les paramètres de l'URL (ici :id)
-import { useParams } from 'react-router-dom'
-import Loader from '../components/Loader'
-import Message from '../components/Message'
-import NotFoundPage from './NotFoundPage'
-import { useFetch } from '../hooks/useFetch'
-import { getConference } from '../services/conferenceService'
-import { formatDate } from '../utils/date'
+import { useParams } from 'react-router'
+import Loader from '../shared/Loader/Loader'
+import Message from '../shared/Message/Message'
+import NotFound from '../NotFound/NotFound'
+import { useFetch } from '../../hooks/useFetch'
+import { getConference } from '../../services/conferenceService'
+import { formatDate } from '../../utils/date'
+import './Conference.css'
 
 export default function ConferencePage() {
   const { id } = useParams()
-  const fetcher = useCallback(() => getConference(id), [id])
-  const { data: conference, loading, error } = useFetch(fetcher)
+  const { data: conference, loading, error } = useFetch(getConference, id)
 
   if (loading) return <Loader />
-  if (error?.status === 404) return <NotFoundPage />
+  if (error?.status === 404) return <NotFound />
   if (error) return <Message type="error">{error.message}</Message>
 
   const { title, date, duration, img, content, osMap, speakers, stakeholders, design } = conference
   const address = [osMap?.addressl1, osMap?.addressl2,
     [osMap?.postalCode, osMap?.city].filter(Boolean).join(' ')].filter(Boolean)
-  // Variables CSS : les couleurs de la conférence sont réutilisées dans index.css
-  const colors = { '--main': design?.mainColor, '--second': design?.secondColor }
+  const headerStyle = { backgroundColor: design?.mainColor, borderColor: design?.secondColor }
+  const titleStyle = { color: design?.mainColor, borderColor: design?.secondColor }
 
   return (
-    <article className="conference" style={colors}>
-      <header>
+    <article className="conference">
+      <title>{title}</title>
+      <header style={headerStyle}>
         <h1>{title}</h1>
         <p>{formatDate(date)}{duration && ` (durée : ${duration} h)`}</p>
       </header>
@@ -33,13 +32,13 @@ export default function ConferencePage() {
       <p className="content">{content}</p>
       {address.length > 0 && (
         <section>
-          <h2>Adresse</h2>
+          <h2 style={titleStyle}>Adresse</h2>
           <address>{address.map((line, i) => <div key={i}>{line}</div>)}</address>
         </section>
       )}
       {speakers?.length > 0 && (
         <section>
-          <h2>Intervenants</h2>
+          <h2 style={titleStyle}>Intervenants</h2>
           <ul>
             {speakers.map((s) => <li key={s._id}>{s.firstname} {s.lastname}</li>)}
           </ul>
@@ -47,7 +46,7 @@ export default function ConferencePage() {
       )}
       {stakeholders?.length > 0 && (
         <section>
-          <h2>Parties prenantes</h2>
+          <h2 style={titleStyle}>Parties prenantes</h2>
           <ul>
             {stakeholders.map((s) => (
               <li key={s._id}>

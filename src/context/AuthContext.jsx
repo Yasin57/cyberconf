@@ -1,8 +1,6 @@
-// Context : partage la session avec tous les composants sans passer par les props
 import { createContext, useContext, useEffect, useState } from 'react'
-// useNavigate : permet de changer de page depuis le code
-import { useNavigate } from 'react-router-dom'
-import * as authService from '../services/authService'
+import { useNavigate } from 'react-router'
+import { checkAdmin, login as requestLogin } from '../services/authService'
 import { setAuthHandlers } from '../services/api'
 
 const AuthContext = createContext(null)
@@ -17,6 +15,7 @@ export function AuthProvider({ children }) {
   const navigate = useNavigate()
 
   function clearSession() {
+    // removeItem : supprime une valeur du localStorage
     localStorage.removeItem('token')
     localStorage.removeItem('login')
     setToken(null)
@@ -39,8 +38,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     if (!token) return
     let cancelled = false // ignore la réponse si le token a changé entre-temps
-    authService
-      .checkAdmin()
+    checkAdmin()
       .then((data) => !cancelled && setIsAdmin(data.isAdmin))
       .catch((error) => !cancelled && setAdminError(error))
     return () => {
@@ -49,7 +47,7 @@ export function AuthProvider({ children }) {
   }, [token])
 
   async function signIn(id, password) {
-    const newToken = await authService.login(id, password)
+    const newToken = await requestLogin(id, password)
     localStorage.setItem('token', newToken)
     localStorage.setItem('login', id)
     setExpired(false)
@@ -65,5 +63,5 @@ export function AuthProvider({ children }) {
   }
 
   const value = { token, login, isAdmin, adminError, expired, signIn, signOut }
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+  return <AuthContext value={value}>{children}</AuthContext>
 }

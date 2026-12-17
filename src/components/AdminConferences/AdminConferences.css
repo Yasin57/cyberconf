@@ -1,0 +1,2 @@
+.admin-list { list-style: none; padding: 0; }
+.admin-list li { justify-content: space-between; padding: 0.8rem 1rem; margin-bottom: 0.5rem; background: white; border-radius: 8px; }

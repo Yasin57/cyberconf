@@ -1,0 +1,3 @@
+.field { display: flex; flex-direction: column; gap: 0.25rem; }
+input[aria-invalid='true'], textarea[aria-invalid='true'] { border-color: #a3132c; }
+.field-error { color: #a3132c; }

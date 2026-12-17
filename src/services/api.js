@@ -14,13 +14,12 @@ const MESSAGES = {
   DATABASE_UNAVAILABLE: 'Base de données indisponible, réessayez plus tard.',
 }
 
-export class ApiError extends Error {
-  constructor(status, code, message, details = []) {
-    super(message)
-    this.status = status
-    this.code = code
-    this.details = details
-  }
+function createError(status, code, message, details = []) {
+  const error = new Error(message)
+  error.status = status
+  error.code = code
+  error.details = details
+  return error
 }
 
 // Fonctions fournies par AuthContext pour réagir aux 401 et 403
@@ -31,16 +30,16 @@ export function setAuthHandlers(newHandlers) {
 
 export async function request(path, { method = 'GET', body } = {}) {
   const headers = {}
-  // localStorage : stockage du navigateur, conservé après rechargement
   const token = localStorage.getItem('token')
   if (token) headers.Authorization = `Bearer ${token}`
   if (body) headers['Content-Type'] = 'application/json'
 
+  // method, headers, body : permettent d'envoyer des données et le token à l'API
   let response
   try {
     response = await fetch(API_URL + path, { method, headers, body: body && JSON.stringify(body) })
   } catch {
-    throw new ApiError(0, 'NETWORK', UNREACHABLE)
+    throw createError(0, 'NETWORK', UNREACHABLE)
   }
 
   const data = await response.json().catch(() => null)
@@ -52,5 +51,5 @@ export async function request(path, { method = 'GET', body } = {}) {
   // Sans code d'erreur, la réponse vient du proxy : l'API est éteinte
   const code = data?.code ?? (response.status === 413 ? 'PAYLOAD_TOO_LARGE' : 'NETWORK')
   const message = MESSAGES[code] ?? data?.message ?? UNREACHABLE
-  throw new ApiError(response.status, code, message, data?.details)
+  throw createError(response.status, code, message, data?.details)
 }

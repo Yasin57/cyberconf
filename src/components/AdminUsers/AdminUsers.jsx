@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import Loader from '../components/Loader'
-import Message from '../components/Message'
-import { useAuth } from '../context/AuthContext'
-import { useFetch } from '../hooks/useFetch'
-import { changeUserType, getUsers } from '../services/userService'
+import Loader from '../shared/Loader/Loader'
+import Message from '../shared/Message/Message'
+import { useAuth } from '../../context/AuthContext'
+import { useFetch } from '../../hooks/useFetch'
+import { changeUserType, getUsers } from '../../services/userService'
+import './AdminUsers.css'
 
 export default function AdminUsersPage() {
   const { data: users, loading, error, reload } = useFetch(getUsers)

@@ -1,8 +1,9 @@
-import ConferenceCard from '../components/ConferenceCard'
-import Loader from '../components/Loader'
-import Message from '../components/Message'
-import { useFetch } from '../hooks/useFetch'
-import { getConferences } from '../services/conferenceService'
+import ConferenceCard from './ConferenceCard/ConferenceCard'
+import Loader from '../shared/Loader/Loader'
+import Message from '../shared/Message/Message'
+import { useFetch } from '../../hooks/useFetch'
+import { getConferences } from '../../services/conferenceService'
+import './Home.css'
 
 export default function HomePage() {
   const { data: conferences, loading, error } = useFetch(getConferences)
@@ -12,6 +13,7 @@ export default function HomePage() {
 
   return (
     <>
+      <title>Les conférences · CyberConf</title>
       <h1>Les conférences</h1>
       {conferences.length === 0 && <p>Aucune conférence pour le moment.</p>}
       <div className="grid">

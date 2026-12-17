@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import Field from '../components/Field'
-import Message from '../components/Message'
-import { useAuth } from '../context/AuthContext'
-import { signup } from '../services/authService'
+import { useNavigate } from 'react-router'
+import Field from '../shared/Field/Field'
+import Message from '../shared/Message/Message'
+import { useAuth } from '../../context/AuthContext'
+import { signup } from '../../services/authService'
+import './Login.css'
 
 export default function LoginPage() {
   const [isSignup, setIsSignup] = useState(false)

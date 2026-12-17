@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import Field from './Field'
-import Message from './Message'
-import SpeakerFields from './SpeakerFields'
-import { toInputDate } from '../utils/date'
+import Field from '../../shared/Field/Field'
+import Message from '../../shared/Message/Message'
+import SpeakerFields from '../SpeakerFields/SpeakerFields'
+import { toInputDate } from '../../../utils/date'
+import './ConferenceForm.css'
 
 // Sert à la création (conference = null) et à la modification
 export default function ConferenceForm({ conference, onSubmit, onCancel }) {
