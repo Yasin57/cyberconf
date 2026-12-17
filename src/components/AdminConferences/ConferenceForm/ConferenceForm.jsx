@@ -90,11 +90,11 @@ export default function ConferenceForm({ conference, onSubmit, onCancel }) {
   const field = (name) => ({ name, errors, value: values[name], onChange: handleChange })
 
   return (
-    <form className="panel" onSubmit={handleSubmit} noValidate>
+    <form className="panel" onSubmit={handleSubmit}>
       <h2>{conference ? 'Modifier la conférence' : 'Nouvelle conférence'}</h2>
       <Message type="error">{error?.message}</Message>
-      <Field label="Titre" {...field('title')} />
-      <Field label="Date" type="datetime-local" {...field('date')} />
+      <Field label="Titre" required {...field('title')} />
+      <Field label="Date" type="datetime-local" required {...field('date')} />
       <Field label="Durée en heures (facultatif)" type="number" min="0" step="0.5" {...field('duration')} />
       <Field label="Description courte" as="textarea" rows="2" {...field('description')} />
       <Field label="Contenu" as="textarea" rows="6" {...field('content')} />
