@@ -1,1 +1,2 @@
-.container { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1rem; }
+.container { width: min(1120px, 100%); margin: 0 auto; padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 1.5rem); }
+@media (max-width: 600px) { .container { padding-top: 1.25rem; padding-bottom: 2rem; } }

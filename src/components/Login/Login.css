@@ -1,1 +1,4 @@
-.narrow { max-width: 420px; margin-inline: auto; }
+.narrow { width: 100%; max-width: 440px; margin: clamp(1rem, 5vh, 3rem) auto; }
+.narrow h1 { margin-bottom: 0.25rem; }
+.narrow button { width: 100%; }
+.narrow button.link { width: auto; align-self: center; }
