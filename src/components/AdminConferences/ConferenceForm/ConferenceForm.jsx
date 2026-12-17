@@ -68,7 +68,10 @@ export default function ConferenceForm({ conference, onSubmit, onCancel }) {
       ...texts,
       date: date ? new Date(date).toISOString() : '',
       design: { mainColor, secondColor },
-      osMap: { addressl1, addressl2, postalCode, city },
+      osMap: {
+        ...(conference?.osMap ?? {}),
+        addressl1, addressl2, postalCode, city,
+      },
       speakers: speakers.map(({ firstname, lastname }) => ({ firstname, lastname })),
       stakeholders: stakeholders.map(({ firstname, lastname, job, img }) => ({
         firstname, lastname, job, img,
