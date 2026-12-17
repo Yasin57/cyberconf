@@ -8,7 +8,9 @@ export default function ConferenceCard({ conference }) {
 
   return (
     <Link to={`/conferences/${id}`} className="card" style={{ borderTopColor: design?.mainColor }}>
-      <img src={img} alt="" className={isIaConference ? 'image-ia' : undefined} />
+      <div className="card-image">
+        <img src={img} alt="" className={isIaConference ? 'image-ia' : undefined} />
+      </div>
       <div className="card-body">
         <h2>{title}</h2>
         <time dateTime={date}>{formatDate(date)}</time>
